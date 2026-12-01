@@ -21,7 +21,7 @@ function Header() {
     <nav className={open ? "nav nav-open" : "nav"} aria-label="Main navigation">
       {navItems.map(([label, href]) => <a key={label} className={label === "Home" ? "active" : ""} href={href} onClick={() => setOpen(false)}>{label}</a>)}
     </nav>
-    <a className="resume-link" href="/Hashir_Saleem_Resume.pdf" download="Hashir_Saleem_Resume.pdf"><Download size={16}/> Download Resume</a>
+    <a className="resume-link" href="#resume" onClick={(event) => { event.preventDefault(); downloadResume(); }}><Download size={16}/> Download Resume</a>
     <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
   </header>;
 }
@@ -38,6 +38,7 @@ function Hero() {
         <div className="hero-actions">
           <a className="button button-gold" href="#work">Explore My Work <ArrowRight size={18}/></a>
           <a className="button button-outline" href="https://github.com/Hashir1191" target="_blank" rel="noreferrer"><Github size={18}/> View GitHub</a>
+          <a className="button button-outline hero-resume" href="#resume" onClick={(event) => { event.preventDefault(); downloadResume(); }}><Download size={18}/> Download Resume</a>
           <a className="button button-outline hero-resume" href="#resume" onClick={(event) => { event.preventDefault(); downloadResume(); }}><Download size={18}/> Download Resume</a>
         </div>
       </motion.div>
