@@ -20,7 +20,7 @@ function Header() {
     <nav className={open ? "nav nav-open" : "nav"} aria-label="Main navigation">
       {navItems.map(([label, href]) => <a key={label} className={label === "Home" ? "active" : ""} href={href} onClick={() => setOpen(false)}>{label}</a>)}
     </nav>
-    <a className="resume-link" href="/Hashir_Saleem_Resume.pdf" target="_blank" rel="noreferrer"><Download size={16}/> Download Resume</a>
+    <a className="resume-link" href="#contact"><Download size={16}/> Resume on Request</a>
     <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
   </header>;
 }
@@ -126,11 +126,10 @@ function Contact() {
     <SectionLabel dark>05 / START A CONVERSATION</SectionLabel><div className="contact-kicker">HAVE SOMETHING IN MIND?</div>
     <h2>Let’s make<br/><em>something matter.</em></h2>
     <p>I’m open to conversations about software engineering roles, interesting products and opportunities to build useful things with good people.</p>
-    <a className="button button-gold" href="mailto:YOUR_EMAIL@example.com">Start a conversation <ArrowUpRight size={17}/></a>
+    <a className="button button-gold" href="https://github.com/Hashir1191" target="_blank" rel="noreferrer">Connect on GitHub <ArrowUpRight size={17}/></a>
     <div className="contact-links">
       <a href="https://github.com/Hashir1191" target="_blank" rel="noreferrer"><Github/> GitHub <ArrowUpRight size={13}/></a>
-      <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin/> LinkedIn <ArrowUpRight size={13}/></a>
-      <a href="mailto:YOUR_EMAIL@example.com"><Mail/> Email <ArrowUpRight size={13}/></a>
+
     </div>
   </div></section>;
 }
