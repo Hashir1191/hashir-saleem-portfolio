@@ -20,7 +20,7 @@ function Header() {
     <nav className={open ? "nav nav-open" : "nav"} aria-label="Main navigation">
       {navItems.map(([label, href]) => <a key={label} className={label === "Home" ? "active" : ""} href={href} onClick={() => setOpen(false)}>{label}</a>)}
     </nav>
-    <a className="resume-link" href="#contact"><Download size={16}/> Resume on Request</a>
+    <a className="resume-link" href="/Hashir_Saleem_Resume.pdf" download="Hashir_Saleem_Resume.pdf"><Download size={16}/> Download Resume</a>
     <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
   </header>;
 }
@@ -49,7 +49,7 @@ function Hero() {
     <motion.div className="hero-portrait" initial={{ opacity: 0, y: 24, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .8, delay: .12 }}>
       <div className="portrait-halo"/>
       <div className="portrait-image-wrap">
-        <div className="portrait-fallback"><span>HS</span><small>HASHIR SALEEM · SOFTWARE DEVELOPER</small></div>
+        <img className="profile-photo" src="/images/hashir-profile.jpg" alt="Hashir Saleem, Software Developer" fetchPriority="high"/>
       </div>
       <div className="portrait-note">Software<br/>Developer <ArrowUpRight size={17}/></div>
       <div className="skills-float"><div className="skills-title"><Terminal size={17}/> TECH STACK</div>
@@ -109,7 +109,7 @@ function About() {
   return <section id="about" className="about-section section-wrap">
     <div className="section-heading"><div><SectionLabel>04 / THE PERSON</SectionLabel><h2>Curious by nature.<br/><em>Builder by habit.</em></h2></div><p className="section-aside">I’m a software developer who enjoys learning by building — from enterprise workflows to products of my own.</p></div>
     <div className="about-grid">
-      <div className="about-statement"><div className="about-quote-card"><span className="quote-mark">“</span><h3>Make technology<br/><em>work for people.</em></h3><p>Thoughtful interfaces. Reliable systems. Useful outcomes.</p><span className="quote-signature">HASHIR SALEEM · SOFTWARE DEVELOPER</span></div>
+      <div className="about-statement"><div className="about-photo-card"><img src="/images/hashir-profile.jpg" alt="Hashir Saleem in a professional office portrait" loading="lazy"/><div className="about-photo-caption"><span>THE PERSON BEHIND THE CODE</span><strong>Hashir Saleem</strong><small>Software Developer · Python &amp; ERP</small></div></div>
         <p>Outside day-to-day engineering, I’m interested in product thinking, thoughtful interfaces and the small details that make technology feel useful.</p>
         <div className="about-callout"><Sparkles size={16}/><span>Curiosity is the start of every good build.</span></div>
       </div>
@@ -126,7 +126,7 @@ function Contact() {
     <SectionLabel dark>05 / START A CONVERSATION</SectionLabel><div className="contact-kicker">HAVE SOMETHING IN MIND?</div>
     <h2>Let’s make<br/><em>something matter.</em></h2>
     <p>I’m open to conversations about software engineering roles, interesting products and opportunities to build useful things with good people.</p>
-    <a className="button button-gold" href="https://github.com/Hashir1191" target="_blank" rel="noreferrer">Connect on GitHub <ArrowUpRight size={17}/></a>
+    <a className="button button-gold" href="mailto:Hashirsaleem326@gmail.com">Let’s Connect <ArrowUpRight size={17}/></a>
     <div className="contact-links">
       <a href="https://github.com/Hashir1191" target="_blank" rel="noreferrer"><Github/> GitHub <ArrowUpRight size={13}/></a>
 
