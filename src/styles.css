@@ -658,3 +658,27 @@ body { background: #10141e; color: #f4f1eb; }
 @media(prefers-reduced-motion:reduce) {
   .marquee-track { animation:none !important; }
 }
+
+
+/* Real profile imagery and resume download */
+.profile-photo {
+  display:block; width:100%; height:100%; object-fit:cover; object-position:center 25%;
+  position:relative; z-index:1; transform:scale(1.015);
+}
+.portrait-image-wrap:before,.portrait-image-wrap:after { pointer-events:none; z-index:2; }
+.portrait-image-wrap:before { background:linear-gradient(180deg,#10141e08 50%,#10141e30); }
+.about-photo-card {
+  min-height:355px; height:100%; min-height:355px; position:relative; overflow:hidden;
+  border:1px solid #d6ae6d65; border-radius:22px; background:#1b202b;
+  box-shadow:0 20px 60px #0003;
+}
+.about-photo-card img { width:100%; height:100%; min-height:355px; display:block; object-fit:cover; object-position:center 25%; }
+.about-photo-card:after { content:""; position:absolute; inset:35% 0 0; background:linear-gradient(transparent,#0b1019e8); }
+.about-photo-caption { position:absolute; z-index:2; left:30px; bottom:27px; display:flex; flex-direction:column; gap:7px; }
+.about-photo-caption span { color:#e5c184; font:8px "DM Mono"; letter-spacing:1.4px; }
+.about-photo-caption strong { color:#fff; font:600 27px Manrope; }
+.about-photo-caption small { color:#d2d3d6; font:11px "DM Sans"; }
+@media(max-width:760px) {
+  .about-photo-card,.about-photo-card img { min-height:300px; }
+  .about-photo-caption { left:22px; bottom:21px; }
+}
