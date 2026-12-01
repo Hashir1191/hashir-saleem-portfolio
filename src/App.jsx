@@ -5,6 +5,7 @@ import SectionLabel from "./components/SectionLabel";
 import ProjectCard from "./components/ProjectCard";
 import CaseStudyModal from "./components/CaseStudyModal";
 import { projects } from "./data/projects";
+import { downloadResume } from "./resume";
 
 const rise = { hidden: { opacity: 0, y: 26 }, visible: { opacity: 1, y: 0, transition: { duration: .65, ease: [.22, 1, .36, 1] } } };
 const navItems = [["Home", "#home"], ["About", "#about"], ["Work", "#work"], ["Approach", "#approach"], ["Contact", "#contact"]];
@@ -37,6 +38,7 @@ function Hero() {
         <div className="hero-actions">
           <a className="button button-gold" href="#work">Explore My Work <ArrowRight size={18}/></a>
           <a className="button button-outline" href="https://github.com/Hashir1191" target="_blank" rel="noreferrer"><Github size={18}/> View GitHub</a>
+          <a className="button button-outline hero-resume" href="#resume" onClick={(event) => { event.preventDefault(); downloadResume(); }}><Download size={18}/> Download Resume</a>
         </div>
       </motion.div>
       <div className="hero-stats">
