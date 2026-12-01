@@ -5,7 +5,6 @@ import SectionLabel from "./components/SectionLabel";
 import ProjectCard from "./components/ProjectCard";
 import CaseStudyModal from "./components/CaseStudyModal";
 import { projects } from "./data/projects";
-import { downloadResume } from "./resume";
 
 const rise = { hidden: { opacity: 0, y: 26 }, visible: { opacity: 1, y: 0, transition: { duration: .65, ease: [.22, 1, .36, 1] } } };
 const navItems = [["Home", "#home"], ["About", "#about"], ["Work", "#work"], ["Approach", "#approach"], ["Contact", "#contact"]];
@@ -21,7 +20,7 @@ function Header() {
     <nav className={open ? "nav nav-open" : "nav"} aria-label="Main navigation">
       {navItems.map(([label, href]) => <a key={label} className={label === "Home" ? "active" : ""} href={href} onClick={() => setOpen(false)}>{label}</a>)}
     </nav>
-    <a className="resume-link" href="#resume" aria-label="Download Resume" onClick={(event) => { event.preventDefault(); downloadResume(); }}><Download size={16}/><span>Resume</span></a>
+    <a className="resume-link" href="/Hashir_Saleem_software.pdf" download="Hashir_Saleem_software.pdf" aria-label="Download Resume"><Download size={16}/><span>Resume</span></a>
     <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
   </header>;
 }
