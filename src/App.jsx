@@ -21,7 +21,7 @@ function Header() {
     <nav className={open ? "nav nav-open" : "nav"} aria-label="Main navigation">
       {navItems.map(([label, href]) => <a key={label} className={label === "Home" ? "active" : ""} href={href} onClick={() => setOpen(false)}>{label}</a>)}
     </nav>
-    <a className="resume-link" href="#resume" onClick={(event) => { event.preventDefault(); downloadResume(); }}><Download size={16}/> Download Resume</a>
+    <a className="resume-link" href="#resume" aria-label="Download Resume" onClick={(event) => { event.preventDefault(); downloadResume(); }}><Download size={16}/><span>Resume</span></a>
     <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
   </header>;
 }
