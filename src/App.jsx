@@ -38,8 +38,8 @@ function Hero() {
         <div className="hero-actions">
           <a className="button button-gold" href="#work">Explore My Work <ArrowRight size={18}/></a>
           <a className="button button-outline" href="https://github.com/Hashir1191" target="_blank" rel="noreferrer"><Github size={18}/> View GitHub</a>
-          <a className="button button-outline hero-resume" href="#resume" onClick={(event) => { event.preventDefault(); downloadResume(); }}><Download size={18}/> Download Resume</a>
-          <a className="button button-outline hero-resume" href="#resume" onClick={(event) => { event.preventDefault(); downloadResume(); }}><Download size={18}/> Download Resume</a>
+          
+          
         </div>
       </motion.div>
       <div className="hero-stats">
