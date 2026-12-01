@@ -37,8 +37,6 @@ function Hero() {
         <div className="hero-actions">
           <a className="button button-gold" href="#work">Explore My Work <ArrowRight size={18}/></a>
           <a className="button button-outline" href="https://github.com/Hashir1191" target="_blank" rel="noreferrer"><Github size={18}/> View GitHub</a>
-          
-          
         </div>
       </motion.div>
       <div className="hero-stats">
@@ -50,8 +48,8 @@ function Hero() {
     </div>
     <motion.div className="hero-portrait" initial={{ opacity: 0, y: 24, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .8, delay: .12 }}>
       <div className="portrait-halo"/>
-      <div className="portrait-image-wrap">
-        <img className="profile-photo" src="/images/hashir-profile.svg" alt="Hashir Saleem, Software Developer" fetchPriority="high"/>
+      <div className="portrait-image-wrap" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <img className="profile-photo" src="/images/hashir-profile.svg" alt="Hashir Saleem, Software Developer" fetchPriority="high" style={{ width: "auto", height: "auto", maxWidth: 300, maxHeight: 400, objectFit: "contain", objectPosition: "center", transform: "none", margin: "auto" }}/>
       </div>
       <div className="portrait-note">Software<br/>Developer <ArrowUpRight size={17}/></div>
       <div className="skills-float"><div className="skills-title"><Terminal size={17}/> TECH STACK</div>
@@ -111,7 +109,7 @@ function About() {
   return <section id="about" className="about-section section-wrap">
     <div className="section-heading"><div><SectionLabel>04 / THE PERSON</SectionLabel><h2>Curious by nature.<br/><em>Builder by habit.</em></h2></div><p className="section-aside">I’m a software developer who enjoys learning by building — from enterprise workflows to products of my own.</p></div>
     <div className="about-grid">
-      <div className="about-statement"><div className="about-photo-card"><img src="/images/hashir-profile.svg" alt="Hashir Saleem in a professional office portrait" loading="lazy"/><div className="about-photo-caption"><span>THE PERSON BEHIND THE CODE</span><strong>Hashir Saleem</strong><small>Software Developer · Python &amp; ERP</small></div></div>
+      <div className="about-statement"><div className="about-photo-card" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}><img src="/images/hashir-profile.svg" alt="Hashir Saleem in a professional office portrait" loading="lazy" style={{ width: "auto", height: "auto", maxWidth: 300, maxHeight: 400, objectFit: "contain", objectPosition: "center", margin: "auto" }}/><div className="about-photo-caption"><span>THE PERSON BEHIND THE CODE</span><strong>Hashir Saleem</strong><small>Software Developer · Python &amp; ERP</small></div></div>
         <p>Outside day-to-day engineering, I’m interested in product thinking, thoughtful interfaces and the small details that make technology feel useful.</p>
         <div className="about-callout"><Sparkles size={16}/><span>Curiosity is the start of every good build.</span></div>
       </div>
@@ -131,7 +129,6 @@ function Contact() {
     <a className="button button-gold" href="mailto:Hashirsaleem326@gmail.com">Let’s Connect <ArrowUpRight size={17}/></a>
     <div className="contact-links">
       <a href="https://github.com/Hashir1191" target="_blank" rel="noreferrer"><Github/> GitHub <ArrowUpRight size={13}/></a>
-
     </div>
   </div></section>;
 }
