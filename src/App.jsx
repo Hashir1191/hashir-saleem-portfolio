@@ -9,7 +9,13 @@ import { projects } from "./data/projects";
 const rise = { hidden: { opacity: 0, y: 26 }, visible: { opacity: 1, y: 0, transition: { duration: .65, ease: [.22, 1, .36, 1] } } };
 const navItems = [["Home", "#home"], ["About", "#about"], ["Work", "#work"], ["Approach", "#approach"], ["Contact", "#contact"]];
 
-function ScrollProgress() {\n  const { scrollYProgress } = useScroll();\n  const scaleX = useSpring(scrollYProgress, { stiffness: 110, damping: 28, restDelta: 0.001 });\n  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;\n}\n\nfunction Brand() {
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 110, damping: 28, restDelta: 0.001 });
+  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;
+}
+
+function Brand() {
   return <a href="#home" className="brand" aria-label="Hashir Saleem home"><span className="brand-mark">HS</span><span className="brand-name">Hashir Saleem</span></a>;
 }
 
