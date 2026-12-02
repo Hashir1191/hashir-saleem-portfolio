@@ -1,4 +1,5 @@
 import {ArrowUpRight,ArrowRight} from "lucide-react";
+import { motion } from "framer-motion";
 
 function Preview({type}) {
   if (type === "map") return <div className="mock mock-map">
@@ -27,7 +28,7 @@ function Preview({type}) {
 }
 
 export default function ProjectCard({project,onOpen}) {
-  return <article className="project-card">
+  return <motion.article className="project-card" whileHover={{ y: -7 }} transition={{ type: "spring", stiffness: 260, damping: 22 }}>
     <button className={`project-visual visual-${project.tone}`} onClick={() => onOpen(project)}>
       <div className="visual-top"><span>SELECTED WORK / {project.number}</span><ArrowUpRight size={18} /></div>
       <Preview type={project.visual} />
@@ -41,5 +42,5 @@ export default function ProjectCard({project,onOpen}) {
         <button className="case-link" onClick={() => onOpen(project)}>Read case study <ArrowRight size={14} /></button>
       </div>
     </div>
-  </article>;
+  </motion.article>;
 }
