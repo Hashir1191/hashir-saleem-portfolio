@@ -50,7 +50,7 @@ function Hero() {
         <motion.div variants={rise}><Code2/><b>15+</b><small>Modules &amp; Features</small></motion.div>
         <motion.div variants={rise}><Box/><b>6+</b><small>Major Projects</small></motion.div>
         <motion.div variants={rise}><Users/><b>10+</b><small>Client Integrations</small></motion.div>
-      </div>
+      </motion.div>
     </div>
     <motion.div className="hero-portrait" initial={{ opacity: 0, y: 24, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .8, delay: .12 }}>
       <div className="portrait-halo"/>
