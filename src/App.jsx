@@ -28,7 +28,7 @@ function Header() {
     </nav>
     <a className="resume-link" href="/Hashir_Saleem_software.pdf" download="Hashir_Saleem_software.pdf" aria-label="Download Resume"><Download size={16}/><span>Resume</span></a>
     <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
-  </header>;
+  </header></>;
 }
 
 function Hero() {
