@@ -1,167 +1,35 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, ArrowRight, Code2, Github, Linkedin, Mail, Menu, X, Sparkles, Workflow, Layers3, MapPin, Download, CalendarDays, Box, Users, Terminal, Zap, Atom, Phone, MessageCircle, Send } from "lucide-react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import SectionLabel from "./components/SectionLabel";
-import ProjectCard from "./components/ProjectCard";
-import CaseStudyModal from "./components/CaseStudyModal";
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Download, MapPin, Code2, Layers3, Workflow, Sparkles, Phone, MessageCircle, Terminal, ExternalLink } from "lucide-react";
 import { projects } from "./data/projects";
+import CaseStudyModal from "./components/CaseStudyModal";
 
-const rise = { hidden: { opacity: 0, y: 26 }, visible: { opacity: 1, y: 0, transition: { duration: .65, ease: [.22, 1, .36, 1] } } };
-const navItems = [["Home", "#home"], ["About", "#about"], ["Work", "#work"], ["Approach", "#approach"], ["Contact", "#contact"]];
+const nav = [["Home","#home"],["Selected work","#work"],["Experience","#experience"],["About","#about"],["Contact","#contact"]];
+const fadeUp = { hidden:{opacity:0,y:24}, visible:{opacity:1,y:0,transition:{duration:.65,ease:[.22,1,.36,1]}} };
 
-function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 110, damping: 28, restDelta: 0.001 });
-  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;
+function Progress(){const {scrollYProgress}=useScroll();const scaleX=useSpring(scrollYProgress,{stiffness:120,damping:30});return <motion.div className="rd-progress" style={{scaleX}}/>}
+function Header(){
+ const [open,setOpen]=useState(false);
+ return <><Progress/><header className="rd-header"><a className="rd-brand" href="#home"><span>HS</span><b>HASHIR SALEEM</b></a><nav className={open?"rd-nav is-open":"rd-nav"}>{nav.map(([t,h])=><a key={h} href={h} onClick={()=>setOpen(false)}>{t}</a>)}</nav><div className="rd-header-actions"><a className="rd-resume" href="/Hashir_Saleem_software.pdf" download><Download size={15}/> Resume</a><button className="rd-menu" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button></div></header></>
 }
-
-function Brand() {
-  return <a href="#home" className="brand" aria-label="Hashir Saleem home"><span className="brand-mark">HS</span><span className="brand-name">Hashir Saleem</span></a>;
+function Eyebrow({children}){return <div className="rd-eyebrow"><i/>{children}</div>}
+function Hero(){
+ return <section id="home" className="rd-hero rd-wrap">
+  <div className="rd-hero-copy"><Eyebrow>SOFTWARE DEVELOPER · PRAYAGRAJ, INDIA</Eyebrow>
+   <motion.h1 initial="hidden" animate="visible" variants={{visible:{transition:{staggerChildren:.12}}}}><motion.span variants={fadeUp}>I build</motion.span><motion.span className="rd-serif" variants={fadeUp}>software that</motion.span><motion.span variants={fadeUp}>moves work</motion.span><motion.span className="rd-accent rd-serif" variants={fadeUp}>forward.</motion.span></motion.h1>
+   <motion.p className="rd-intro" initial="hidden" animate="visible" variants={fadeUp}>I’m Hashir — a developer working across Python, ERP systems and modern web experiences. I turn complex business workflows into software people can actually use.</motion.p>
+   <div className="rd-hero-actions"><a className="rd-button rd-button-primary" href="#work">Explore selected work <ArrowUpRight size={17}/></a><a className="rd-text-link" href="mailto:Hashirsaleem326@gmail.com">Let’s talk <ArrowDownRight size={16}/></a></div>
+   <div className="rd-proof"><span><b>01</b> Python & backend</span><span><b>02</b> ERP engineering</span><span><b>03</b> Product thinking</span></div>
+  </div>
+  <div className="rd-hero-visual"><div className="rd-visual-top"><span>PERSONAL PORTFOLIO</span><span>2026 / INDIA</span></div><div className="rd-portrait-frame"><div className="rd-portrait-backdrop"/><img src="/images/hashir-profile.svg" alt="Portrait of Hashir Saleem" fetchPriority="high"/><div className="rd-portrait-index">HS<span> / 01</span></div></div><div className="rd-visual-caption"><span>THE DEVELOPER</span><b>Curious mind. Practical builder.</b></div><div className="rd-orbit rd-orbit-one"/><div className="rd-orbit rd-orbit-two"/></div>
+  <div className="rd-hero-bottom"><span>SCROLL TO EXPLORE</span><span>PYTHON <i>✳</i> ERP <i>✳</i> FULL-STACK</span></div>
+ </section>
 }
-
-function Header() {
-  const [open, setOpen] = useState(false);
-  return <><ScrollProgress/><header className="site-header">
-    <Brand />
-    <nav className={open ? "nav nav-open" : "nav"} aria-label="Main navigation">
-      {navItems.map(([label, href]) => <a key={label} className={label === "Home" ? "active" : ""} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-    </nav>
-    <a className="resume-link" href="/Hashir_Saleem_software.pdf" download="Hashir_Saleem_software.pdf" aria-label="Download Resume"><Download size={16}/><span>Resume</span></a>
-    <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
-  </header></>;
+function Ticker(){const words=["Python engineering","Business systems","Product development","Thoughtful interfaces","Automation","Reliable software"];return <div className="rd-ticker"><div>{[...words,...words].map((w,i)=><span key={i}>{w}<i>✳</i></span>)}</div></div>}
+function Work({onOpen}){
+ return <section id="work" className="rd-section rd-work"><div className="rd-wrap"><div className="rd-section-head"><div><Eyebrow>01 / SELECTED WORK</Eyebrow><h2>Work with a<br/><em>reason to exist.</em></h2></div><p>Projects and professional contributions shaped by real workflows, useful outcomes and the details that make software dependable.</p></div><div className="rd-projects">{projects.map((p,i)=><motion.article className="rd-project" key={p.number} initial="hidden" whileInView="visible" viewport={{once:true,amount:.15}} variants={fadeUp} transition={{delay:i*.08}}><button className={"rd-project-art rd-art-"+p.tone} onClick={()=>onOpen(p)} aria-label={"Open "+p.name+" case study"}><span className="rd-art-label">CASE FILE / {p.number}</span><div className="rd-art-window"><div className="rd-window-bar"><i/><i/><i/><span>{p.name.toUpperCase()}</span></div><div className="rd-window-content">{p.visual==="map"?<><div className="rd-mini-sidebar"/><div className="rd-mini-main"><small>DELIVERY OVERVIEW</small><b>Everything in motion.</b><div className="rd-mini-stats"><i/><i/><i/></div><div className="rd-mini-map"><span/><span/><span/></div></div></>:p.visual==="erp"?<><div className="rd-mini-sidebar"/><div className="rd-mini-main"><small>OPERATIONS WORKSPACE</small><b>Workflows, connected.</b><div className="rd-mini-stats"><i/><i/><i/></div><div className="rd-mini-table"><i/><i/><i/><i/></div></div></>:<div className="rd-mini-main rd-chart-main"><small>REPORTING / INVENTORY</small><b>Clarity in the numbers.</b><div className="rd-chart"><i/><i/><i/><i/><i/><i/><i/></div></div>}</div></div><span className="rd-art-open"><ArrowUpRight/></span></button><div className="rd-project-meta"><span>{p.number} / {p.type}</span><span>{p.status}</span></div><div className="rd-project-title"><h3>{p.name}</h3><button onClick={()=>onOpen(p)} aria-label={"Read "+p.name+" case study"}><ArrowUpRight/></button></div><p>{p.description}</p><div className="rd-tags">{p.stack.slice(0,5).map(s=><span key={s}>{s}</span>)}</div></motion.article>)}</div><div className="rd-work-foot"><span>BUILT WITH INTENT</span><p>Some professional work is described at a high level to respect client confidentiality. No private client data or proprietary code is displayed.</p></div></div></section>
 }
-
-function Hero() {
-  const skills = [["python", "Python", "Python"], ["fastapi", "FastAPI", "Zap"], ["odoo", "Odoo (ERP)", "Circle"], ["react", "React", "Atom"]];
-  return <section id="home" className="hero section-wrap">
-    <div className="hero-copy">
-      <div className="availability"><i/> Available for Opportunities</div>
-      <motion.div initial="hidden" animate="visible" variants={rise}>
-        <h1>Hi, I’m<br/><em>Hashir Saleem</em></h1>
-        <h2>Software Developer <span>|</span> Python &amp; ERP Specialist</h2>
-        <p>I build practical, scalable software solutions with Python, Odoo and modern web technologies. I enjoy turning business requirements into clean, efficient systems that solve real problems.</p>
-        <div className="hero-actions">
-          <a className="button button-gold" href="#work">Explore My Work <ArrowRight size={18}/></a>
-          <a className="button button-outline" href="https://github.com/Hashir1191" target="_blank" rel="noreferrer"><Github size={18}/> View GitHub</a>
-        </div>
-      </motion.div>
-      <motion.div className="hero-stats" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .3 }} variants={{ hidden: {}, visible: { transition: { staggerChildren: .1 } } }}>
-        <motion.div variants={rise}><CalendarDays/><b>2+ Years</b><small>Industry Experience</small></motion.div>
-        <motion.div variants={rise}><Code2/><b>15+</b><small>Modules &amp; Features</small></motion.div>
-        <motion.div variants={rise}><Box/><b>6+</b><small>Major Projects</small></motion.div>
-        <motion.div variants={rise}><Users/><b>10+</b><small>Client Integrations</small></motion.div>
-      </motion.div>
-    </div>
-    <motion.div className="hero-portrait" initial={{ opacity: 0, y: 24, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .8, delay: .12 }}>
-      <div className="portrait-halo"/>
-      <div className="portrait-image-wrap" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <img className="profile-photo" src="/images/hashir-profile.svg" alt="Hashir Saleem, Software Developer" fetchPriority="high" style={{ width: "auto", height: "auto", maxWidth: 300, maxHeight: 400, objectFit: "contain", objectPosition: "center", transform: "none", margin: "auto" }}/>
-      </div>
-      <div className="portrait-note">Software<br/>Developer <ArrowUpRight size={17}/></div>
-      <div className="skills-float"><div className="skills-title"><Terminal size={17}/> TECH STACK</div>
-        {skills.map(([key, label, icon]) => <div className="skill-row" key={key}><span className={`skill-icon ${key}`}>{icon === "Zap" ? <Zap/> : icon === "Atom" ? <Atom/> : icon === "Circle" ? <span/> : <Code2/>}</span>{label}</div>)}
-      </div>
-    </motion.div>
-    <div className="hero-bottom-line"><span>PYTHON · ERP · FULL-STACK DEVELOPMENT</span><span>BASED IN PRAYAGRAJ, INDIA</span></div>
-  </section>;
-}
-
-function Marquee() {
-  const skills = ["Python", "Product Engineering", "ERP Systems", "React", "Automation", "Business Workflows", "FastAPI", "Problem Solving"];
-  return <div className="marquee-band"><div className="marquee-track">{[...skills, ...skills].map((s, i) => <span key={i}>{s}<i>✳</i></span>)}</div></div>;
-}
-
-function Work({ onOpen }) {
-  return <section id="work" className="work-section section-wrap">
-    <motion.div className="section-heading" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={rise}>
-      <div><SectionLabel>01 / SELECTED WORK</SectionLabel><h2>Ideas into<br/><em>useful things.</em></h2></div>
-      <p className="section-aside">A closer look at the products, systems and reporting work where engineering meets real-world context.</p>
-    </motion.div>
-    <div className="project-grid">{projects.map((p, i) => <motion.div key={p.number} initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .55, delay: i * .08 }}><ProjectCard project={p} onOpen={onOpen}/></motion.div>)}</div>
-    <div className="work-note"><span>NOTE / 001</span><p>Some professional work is presented as experience summaries rather than public code. Client data and confidential implementation details stay private.</p></div>
-  </section>;
-}
-
-function Experience() {
-  const roles = [
-    ["2021 — 2025", "B.Tech · Electronics & Communication", "Built a foundation in engineering, analytical thinking and structured problem solving."],
-    ["PROFESSIONAL EXPERIENCE", "Software Developer · EOXS", "Worked across Odoo ERP customization, Python development, reporting, integrations, QA and client-facing delivery."],
-    ["INDEPENDENT PRODUCT", "TimeDrop · Product builder", "Building a delivery coordination concept with a React frontend and Python/FastAPI backend."]
-  ];
-  return <section id="experience" className="experience-section">
-    <div className="section-wrap">
-      <div className="section-heading"><div><SectionLabel dark>02 / EXPERIENCE</SectionLabel><h2>Built through<br/><em>real-world work.</em></h2></div><p className="section-aside">A blend of software engineering, business process understanding and ownership from development through delivery.</p></div>
-      <div className="experience-list">{roles.map(([date, title, desc], i) => <motion.div className="experience-item" key={title} initial={{ opacity: 0, x: -22 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .55, delay: i * .12 }}><span>{date}</span><div><h3>{title}</h3><p>{desc}</p></div><b>0{i + 1}</b></motion.div>)}</div>
-    </div>
-  </section>;
-}
-
-function Approach() {
-  const items = [
-    ["01", "Understand the problem", "Good software starts with understanding the people, process and constraints behind a request.", Layers3],
-    ["02", "Build for the next change", "Readable code, clear boundaries and sensible architecture make systems easier to improve.", Code2],
-    ["03", "Verify the whole journey", "A feature is not finished when it compiles. It is finished when the user can complete the task reliably.", Workflow],
-    ["04", "Own the handover", "Communicate decisions, document what matters and leave the system easier for the next person.", ArrowUpRight]
-  ];
-  return <section id="approach" className="approach-section"><div className="section-wrap approach-inner">
-    <div className="section-heading"><div><SectionLabel dark>03 / MY APPROACH</SectionLabel><h2>Good thinking.<br/><em>Better outcomes.</em></h2></div><p className="section-aside">I care about the result beyond the code: how it works, who it helps and whether someone else can confidently take it forward.</p></div>
-    <div className="principle-list">{items.map(([n, t, d, Icon], i) => <motion.div className="principle" key={n} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .5, delay: i * .09 }}><span>{n}</span><h3>{t}</h3><p>{d}</p><Icon size={19}/></motion.div>)}</div>
-    <blockquote>“The best solution is one that makes the next step <em>easier.</em>”</blockquote>
-  </div></section>;
-}
-
-function About() {
-  const skills = ["Python", "FastAPI", "React", "JavaScript", "Odoo", "SQL", "REST APIs", "Git", "Tailwind CSS", "PostgreSQL"];
-  return <section id="about" className="about-section section-wrap">
-    <div className="section-heading"><div><SectionLabel>04 / THE PERSON</SectionLabel><h2>Curious by nature.<br/><em>Builder by habit.</em></h2></div><p className="section-aside">I’m a software developer who enjoys learning by building — from enterprise workflows to products of my own.</p></div>
-    <div className="about-grid">
-      <div className="about-statement"><div className="about-photo-card" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}><img src="/images/hashir-profile.svg" alt="Hashir Saleem in a professional office portrait" loading="lazy" style={{ width: "auto", height: "auto", maxWidth: 300, maxHeight: 400, objectFit: "contain", objectPosition: "center", margin: "auto" }}/><div className="about-photo-caption"><span>THE PERSON BEHIND THE CODE</span><strong>Hashir Saleem</strong><small>Software Developer · Python &amp; ERP</small></div></div>
-        <p>Outside day-to-day engineering, I’m interested in product thinking, thoughtful interfaces and the small details that make technology feel useful.</p>
-        <div className="about-callout"><Sparkles size={16}/><span>Curiosity is the start of every good build.</span></div>
-      </div>
-      <div className="timeline"><div className="timeline-item"><span>HOW I WORK</span><div><h3>Engineering with context</h3><p>I like understanding the business process behind a feature, not just the ticket requirements.</p></div></div><div className="timeline-item"><span>WHAT I VALUE</span><div><h3>Clarity and ownership</h3><p>Maintainable code, honest communication, careful QA and dependable delivery.</p></div></div><div className="timeline-item"><span>WHAT’S NEXT</span><div><h3>Growing as a product-minded engineer</h3><p>Deepening Python and full-stack skills while building software that solves practical problems.</p></div></div>
-        <div className="focus-card"><span>WHAT I ENJOY WORKING ON</span><div><b>Complex workflows</b><b>Useful interfaces</b><b>Reliable systems</b></div></div></div>
-    </div>
-    <div className="capabilities"><span>MY TOOLKIT</span><div>{skills.map(x => <b key={x}>{x}</b>)}</div></div>
-  </section>;
-}
-
-function Contact() {
-  const contactItems = [
-    { label: "EMAIL", value: "Hashirsaleem326@gmail.com", detail: "Best for professional enquiries", href: "mailto:Hashirsaleem326@gmail.com", Icon: Mail, action: "Send an email" },
-    { label: "GITHUB", value: "github.com/Hashir1191", detail: "Explore my code and projects", href: "https://github.com/Hashir1191", Icon: Github, action: "View profile", external: true },
-    { label: "LOCATION", value: "Prayagraj, India", detail: "Open to remote and relocation opportunities", href: "https://www.google.com/maps/search/?api=1&query=Prayagraj%2C%20India", Icon: MapPin, action: "View location", external: true },
-    { label: "LINKEDIN", value: "linkedin.com/in/hashir-saleem-1914a3222", detail: "Professional network and experience", href: "https://www.linkedin.com/in/hashir-saleem-1914a3222/", Icon: Linkedin, action: "View LinkedIn", external: true },
-    { label: "PHONE", value: "+91 79059 53126", detail: "Call me directly for a conversation", href: "tel:+917905953126", Icon: Phone, action: "Call now" },
-    { label: "WHATSAPP", value: "Chat on WhatsApp", detail: "Send me a direct message", href: "https://wa.me/917905953126", Icon: MessageCircle, action: "Open WhatsApp", external: true }
-  ];
-  return <section id="contact" className="contact-section"><div className="section-wrap contact-inner">
-    <div className="contact-orb" aria-hidden="true"/>
-    <SectionLabel dark>05 / LET’S CONNECT</SectionLabel><div className="contact-kicker">HAVE SOMETHING IN MIND?</div>
-    <h2>Let’s make<br/><em>something matter.</em></h2>
-    <p>I’m open to software engineering opportunities, collaborations and conversations about building useful products. Choose the easiest way to reach me.</p>
-    <a className="button button-gold contact-primary" href="mailto:Hashirsaleem326@gmail.com?subject=Let's%20connect">Start a conversation <ArrowUpRight size={17}/></a>
-    <motion.div className="contact-card-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .18 }} variants={{ hidden: {}, visible: { transition: { staggerChildren: .1 } } }}>
-      {contactItems.map(({label,value,detail,href,Icon,action,external,pending}) => <motion.a
-        className={pending ? "contact-card contact-card-pending" : "contact-card"}
-        key={label} href={href || "#contact"} target={external ? "_blank" : undefined}
-        rel={external ? "noreferrer" : undefined} onClick={pending ? event => event.preventDefault() : undefined}
-        variants={rise} whileHover={pending ? undefined : { y: -6, scale: 1.015 }}
-        whileTap={pending ? undefined : { scale: .985 }} aria-label={pending ? action : label + ": " + value}>
-        <span className="contact-card-icon"><Icon size={20}/></span><span className="contact-card-label">{label}</span>
-        <strong>{value}</strong><small>{detail}</small><span className="contact-card-action">{action} {!pending && <ArrowUpRight size={14}/>}</span>
-      </motion.a>)}
-    </motion.div>
-    <div className="contact-bottom-note"><span><i/> OPEN TO THE RIGHT OPPORTUNITY</span><span>Usually responds within 1–2 working days</span></div>
-  </div></section>;
-}
-
-export default function App() {
-  const [active, setActive] = useState(null);
-  return <>
-    <Header/>
-    <main><Hero/><Marquee/><Work onOpen={setActive}/><Experience/><Approach/><About/><Contact/></main>
-    <CaseStudyModal project={active} onClose={() => setActive(null)}/>
-    <footer className="site-footer"><Brand/><p>Thoughtful engineering. Human perspective.</p><span>© {new Date().getFullYear()} HASHIR SALEEM</span></footer>
-  </>;
-}
+function Experience(){return <section id="experience" className="rd-experience"><div className="rd-wrap"><div className="rd-section-head"><div><Eyebrow>02 / EXPERIENCE</Eyebrow><h2>Grounded in<br/><em>real-world work.</em></h2></div><p>Engineering is more than shipping code. It’s understanding the process, communicating clearly and taking responsibility for the result.</p></div><div className="rd-experience-grid"><div className="rd-exp-main"><span>PROFESSIONAL EXPERIENCE</span><h3>Software Developer<br/><em>EOXS</em></h3><p>Working across Odoo ERP customization, Python development, business reporting, integrations, quality assurance and client-facing delivery.</p><div className="rd-exp-tags"><b>Python</b><b>Odoo</b><b>ERP workflows</b><b>Reporting</b><b>Integrations</b></div></div><div className="rd-exp-side"><div><span>INDEPENDENT BUILD</span><h3>TimeDrop</h3><p>Developing a delivery coordination product with a React frontend and Python / FastAPI backend.</p></div><div><span>EDUCATION</span><h3>B.Tech · Electronics & Communication</h3><p>2021 — 2025 · CGPA 8.0</p></div></div></div></div></section>}
+function About(){const items=[["Backend","Python · FastAPI · REST APIs · SQL"],["Enterprise","Odoo · ERP customization · workflow automation"],["Frontend","React · JavaScript · Tailwind CSS"],["Engineering","Git · QA · debugging · data validation"]];return <section id="about" className="rd-section rd-about"><div className="rd-wrap"><div className="rd-section-head"><div><Eyebrow>03 / THE PERSON & THE PRACTICE</Eyebrow><h2>Curious by nature.<br/><em>Builder by habit.</em></h2></div><p>I enjoy understanding why a system exists before deciding how to build it. That mindset helps me connect technical decisions with the people and processes behind them.</p></div><div className="rd-about-grid"><div className="rd-about-note"><Sparkles/><h3>Make it useful.<br/><em>Make it clear.</em></h3><p>I care about maintainable code, intuitive interfaces, honest communication and the small details that make a product feel considered.</p><a href="https://www.linkedin.com/in/hashir-saleem-1914a3222/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16}/></a></div><div className="rd-capabilities">{items.map(([t,d],i)=><div key={t}><span>0{i+1}</span><div><b>{t}</b><p>{d}</p></div><ArrowUpRight size={17}/></div>)}</div></div></div></section>}
+function Contact(){const links=[{name:"Email",value:"Hashirsaleem326@gmail.com",href:"mailto:Hashirsaleem326@gmail.com",icon:Mail},{name:"LinkedIn",value:"Professional network",href:"https://www.linkedin.com/in/hashir-saleem-1914a3222/",icon:Linkedin},{name:"GitHub",value:"Code & experiments",href:"https://github.com/Hashir1191",icon:Github},{name:"WhatsApp",value:"+91 79059 53126",href:"https://wa.me/917905953126",icon:MessageCircle}];return <section id="contact" className="rd-contact"><div className="rd-wrap"><Eyebrow>04 / YOUR MOVE</Eyebrow><div className="rd-contact-heading"><h2>Have a good<br/><em>problem to solve?</em></h2><a href="mailto:Hashirsaleem326@gmail.com?subject=Let's%20build%20something" className="rd-contact-cta">Start a conversation <ArrowUpRight/></a></div><div className="rd-contact-bottom"><p>I’m open to software engineering opportunities, collaborations and conversations about building useful products.</p><div className="rd-contact-links">{links.map(({name,value,href,icon:Icon})=><a key={name} href={href} target={href.startsWith("http")?"_blank":undefined} rel="noreferrer"><Icon size={18}/><span><b>{name}</b><small>{value}</small></span><ArrowUpRight size={15}/></a>)}</div></div><div className="rd-contact-foot"><span><MapPin size={14}/> PRAYAGRAJ, INDIA · OPEN TO REMOTE & RELOCATION</span><a href="/Hashir_Saleem_software.pdf" download><Download size={14}/> DOWNLOAD RESUME</a></div></div></section>}
+export default function App(){const [active,setActive]=useState(null);return <div className="rd-site"><Header/><main><Hero/><Ticker/><Work onOpen={setActive}/><Experience/><About/><Contact/></main><footer className="rd-footer"><a className="rd-brand" href="#home"><span>HS</span><b>HASHIR SALEEM</b></a><p>Thoughtful engineering. Human perspective.</p><span>© {new Date().getFullYear()} HASHIR SALEEM</span></footer><CaseStudyModal project={active} onClose={()=>setActive(null)}/></div>}
