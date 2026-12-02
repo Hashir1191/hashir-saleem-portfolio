@@ -131,8 +131,9 @@ function Contact() {
     { label: "EMAIL", value: "Hashirsaleem326@gmail.com", detail: "Best for professional enquiries", href: "mailto:Hashirsaleem326@gmail.com", Icon: Mail, action: "Send an email" },
     { label: "GITHUB", value: "github.com/Hashir1191", detail: "Explore my code and projects", href: "https://github.com/Hashir1191", Icon: Github, action: "View profile", external: true },
     { label: "LOCATION", value: "Prayagraj, India", detail: "Open to remote and relocation opportunities", href: "https://www.google.com/maps/search/?api=1&query=Prayagraj%2C%20India", Icon: MapPin, action: "View location", external: true },
-    { label: "LINKEDIN", value: "LinkedIn profile", detail: "Professional network and experience", Icon: Linkedin, action: "Profile link to be added", pending: true },
-    { label: "PHONE / WHATSAPP", value: "Phone number to be added", detail: "Direct call or WhatsApp conversation", Icon: Phone, action: "Number to be added", pending: true }
+    { label: "LINKEDIN", value: "linkedin.com/in/hashir-saleem-1914a3222", detail: "Professional network and experience", href: "https://www.linkedin.com/in/hashir-saleem-1914a3222/", Icon: Linkedin, action: "View LinkedIn", external: true },
+    { label: "PHONE", value: "+91 79059 53126", detail: "Call me directly for a conversation", href: "tel:+917905953126", Icon: Phone, action: "Call now" },
+    { label: "WHATSAPP", value: "Chat on WhatsApp", detail: "Send me a direct message", href: "https://wa.me/917905953126", Icon: MessageCircle, action: "Open WhatsApp", external: true }
   ];
   return <section id="contact" className="contact-section"><div className="section-wrap contact-inner">
     <div className="contact-orb" aria-hidden="true"/>
