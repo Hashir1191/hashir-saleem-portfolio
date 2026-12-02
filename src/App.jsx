@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, ArrowRight, Code2, Github, Linkedin, Mail, Menu, X, Sparkles, Workflow, Layers3, MapPin, Download, CalendarDays, Box, Users, Terminal, Zap, Atom } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import SectionLabel from "./components/SectionLabel";
 import ProjectCard from "./components/ProjectCard";
 import CaseStudyModal from "./components/CaseStudyModal";
@@ -9,13 +9,13 @@ import { projects } from "./data/projects";
 const rise = { hidden: { opacity: 0, y: 26 }, visible: { opacity: 1, y: 0, transition: { duration: .65, ease: [.22, 1, .36, 1] } } };
 const navItems = [["Home", "#home"], ["About", "#about"], ["Work", "#work"], ["Approach", "#approach"], ["Contact", "#contact"]];
 
-function Brand() {
+function ScrollProgress() {\n  const { scrollYProgress } = useScroll();\n  const scaleX = useSpring(scrollYProgress, { stiffness: 110, damping: 28, restDelta: 0.001 });\n  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;\n}\n\nfunction Brand() {
   return <a href="#home" className="brand" aria-label="Hashir Saleem home"><span className="brand-mark">HS</span><span className="brand-name">Hashir Saleem</span></a>;
 }
 
 function Header() {
   const [open, setOpen] = useState(false);
-  return <header className="site-header">
+  return <><ScrollProgress/><header className="site-header">
     <Brand />
     <nav className={open ? "nav nav-open" : "nav"} aria-label="Main navigation">
       {navItems.map(([label, href]) => <a key={label} className={label === "Home" ? "active" : ""} href={href} onClick={() => setOpen(false)}>{label}</a>)}
@@ -39,11 +39,11 @@ function Hero() {
           <a className="button button-outline" href="https://github.com/Hashir1191" target="_blank" rel="noreferrer"><Github size={18}/> View GitHub</a>
         </div>
       </motion.div>
-      <div className="hero-stats">
-        <div><CalendarDays/><b>2+ Years</b><small>Industry Experience</small></div>
-        <div><Code2/><b>15+</b><small>Modules &amp; Features</small></div>
-        <div><Box/><b>6+</b><small>Major Projects</small></div>
-        <div><Users/><b>10+</b><small>Client Integrations</small></div>
+      <motion.div className="hero-stats" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .3 }} variants={{ hidden: {}, visible: { transition: { staggerChildren: .1 } } }}>
+        <motion.div variants={rise}><CalendarDays/><b>2+ Years</b><small>Industry Experience</small></motion.div>
+        <motion.div variants={rise}><Code2/><b>15+</b><small>Modules &amp; Features</small></motion.div>
+        <motion.div variants={rise}><Box/><b>6+</b><small>Major Projects</small></motion.div>
+        <motion.div variants={rise}><Users/><b>10+</b><small>Client Integrations</small></motion.div>
       </div>
     </div>
     <motion.div className="hero-portrait" initial={{ opacity: 0, y: 24, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .8, delay: .12 }}>
@@ -85,7 +85,7 @@ function Experience() {
   return <section id="experience" className="experience-section">
     <div className="section-wrap">
       <div className="section-heading"><div><SectionLabel dark>02 / EXPERIENCE</SectionLabel><h2>Built through<br/><em>real-world work.</em></h2></div><p className="section-aside">A blend of software engineering, business process understanding and ownership from development through delivery.</p></div>
-      <div className="experience-list">{roles.map(([date, title, desc], i) => <div className="experience-item" key={title}><span>{date}</span><div><h3>{title}</h3><p>{desc}</p></div><b>0{i + 1}</b></div>)}</div>
+      <div className="experience-list">{roles.map(([date, title, desc], i) => <motion.div className="experience-item" key={title} initial={{ opacity: 0, x: -22 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .55, delay: i * .12 }}><span>{date}</span><div><h3>{title}</h3><p>{desc}</p></div><b>0{i + 1}</b></motion.div>)}</div>
     </div>
   </section>;
 }
@@ -99,7 +99,7 @@ function Approach() {
   ];
   return <section id="approach" className="approach-section"><div className="section-wrap approach-inner">
     <div className="section-heading"><div><SectionLabel dark>03 / MY APPROACH</SectionLabel><h2>Good thinking.<br/><em>Better outcomes.</em></h2></div><p className="section-aside">I care about the result beyond the code: how it works, who it helps and whether someone else can confidently take it forward.</p></div>
-    <div className="principle-list">{items.map(([n, t, d, Icon]) => <div className="principle" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p><Icon size={19}/></div>)}</div>
+    <div className="principle-list">{items.map(([n, t, d, Icon], i) => <motion.div className="principle" key={n} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .3 }} transition={{ duration: .5, delay: i * .09 }}><span>{n}</span><h3>{t}</h3><p>{d}</p><Icon size={19}/></motion.div>)}</div>
     <blockquote>“The best solution is one that makes the next step <em>easier.</em>”</blockquote>
   </div></section>;
 }
