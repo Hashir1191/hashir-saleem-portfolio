@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, ArrowRight, Code2, Github, Linkedin, Mail, Menu, X, Sparkles, Workflow, Layers3, MapPin, Download, CalendarDays, Box, Users, Terminal, Zap, Atom } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ArrowRight, Code2, Github, Linkedin, Mail, Menu, X, Sparkles, Workflow, Layers3, MapPin, Download, CalendarDays, Box, Users, Terminal, Zap, Atom, Phone, MessageCircle, Send } from "lucide-react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import SectionLabel from "./components/SectionLabel";
 import ProjectCard from "./components/ProjectCard";
@@ -127,15 +127,31 @@ function About() {
 }
 
 function Contact() {
+  const contactItems = [
+    { label: "EMAIL", value: "Hashirsaleem326@gmail.com", detail: "Best for professional enquiries", href: "mailto:Hashirsaleem326@gmail.com", Icon: Mail, action: "Send an email" },
+    { label: "GITHUB", value: "github.com/Hashir1191", detail: "Explore my code and projects", href: "https://github.com/Hashir1191", Icon: Github, action: "View profile", external: true },
+    { label: "LOCATION", value: "Prayagraj, India", detail: "Open to remote and relocation opportunities", href: "https://www.google.com/maps/search/?api=1&query=Prayagraj%2C%20India", Icon: MapPin, action: "View location", external: true },
+    { label: "LINKEDIN", value: "LinkedIn profile", detail: "Professional network and experience", Icon: Linkedin, action: "Profile link to be added", pending: true },
+    { label: "PHONE / WHATSAPP", value: "Phone number to be added", detail: "Direct call or WhatsApp conversation", Icon: Phone, action: "Number to be added", pending: true }
+  ];
   return <section id="contact" className="contact-section"><div className="section-wrap contact-inner">
     <div className="contact-orb" aria-hidden="true"/>
-    <SectionLabel dark>05 / START A CONVERSATION</SectionLabel><div className="contact-kicker">HAVE SOMETHING IN MIND?</div>
+    <SectionLabel dark>05 / LET’S CONNECT</SectionLabel><div className="contact-kicker">HAVE SOMETHING IN MIND?</div>
     <h2>Let’s make<br/><em>something matter.</em></h2>
-    <p>I’m open to conversations about software engineering roles, interesting products and opportunities to build useful things with good people.</p>
-    <a className="button button-gold" href="mailto:Hashirsaleem326@gmail.com">Let’s Connect <ArrowUpRight size={17}/></a>
-    <div className="contact-links">
-      <a href="https://github.com/Hashir1191" target="_blank" rel="noreferrer"><Github/> GitHub <ArrowUpRight size={13}/></a>
-    </div>
+    <p>I’m open to software engineering opportunities, collaborations and conversations about building useful products. Choose the easiest way to reach me.</p>
+    <a className="button button-gold contact-primary" href="mailto:Hashirsaleem326@gmail.com?subject=Let's%20connect">Start a conversation <ArrowUpRight size={17}/></a>
+    <motion.div className="contact-card-grid" initial="hidden" whileInView="visible" viewport={{ once: true, amount: .18 }} variants={{ hidden: {}, visible: { transition: { staggerChildren: .1 } } }}>
+      {contactItems.map(({label,value,detail,href,Icon,action,external,pending}) => <motion.a
+        className={pending ? "contact-card contact-card-pending" : "contact-card"}
+        key={label} href={href || "#contact"} target={external ? "_blank" : undefined}
+        rel={external ? "noreferrer" : undefined} onClick={pending ? event => event.preventDefault() : undefined}
+        variants={rise} whileHover={pending ? undefined : { y: -6, scale: 1.015 }}
+        whileTap={pending ? undefined : { scale: .985 }} aria-label={pending ? action : label + ": " + value}>
+        <span className="contact-card-icon"><Icon size={20}/></span><span className="contact-card-label">{label}</span>
+        <strong>{value}</strong><small>{detail}</small><span className="contact-card-action">{action} {!pending && <ArrowUpRight size={14}/>}</span>
+      </motion.a>)}
+    </motion.div>
+    <div className="contact-bottom-note"><span><i/> OPEN TO THE RIGHT OPPORTUNITY</span><span>Usually responds within 1–2 working days</span></div>
   </div></section>;
 }
 
